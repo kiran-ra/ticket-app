@@ -1,0 +1,25 @@
+.display-card {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.ticket-grid {
+  display: grid;
+  grid-template-columns: 120px 1fr; /* Fixed width for labels, remaining space for values */
+  gap: 8px 16px;                     /* Row gap and column gap */
+  padding: 1%;
+  border-radius: 8px;
+  max-width: 400px;
+  margin: 1%;
+}
+
+.label {
+  font-weight:bolder;
+  color: #0b0101;
+}
+
+.value {
+  color: #000;
+  font-weight:bolder;
+}
+
+

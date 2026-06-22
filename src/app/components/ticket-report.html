@@ -1,0 +1,18 @@
+<button routerLink="/">Home</button>
+<button type="submit" style="background-color: #da1e0a; color: white; font-size: 16px; margin-right: 5px;"
+(click)="deleteAll()">Delete All</button>
+<h2>Seat Report</h2>
+@for(ticket of ticketService.tickets(); track ticket.seatNo){
+<div class="ticket-grid" [style.background-color]="passengerColors[ticket.passengerType] || '#eceff1'">
+  <span class="label">Ticket No:</span>  <span class="value">{{ticket.ticketNumber}}</span>
+  <span class="label">Seat No:</span>  <span class="value">{{ticket.seats}}</span>
+  <span class="label">Standing:</span>  <span class="value">{{ticket.standCount}}</span>
+  <span class="label">Boarding:</span>   <span class="value">{{ticket.onboarding}}</span>
+  <span class="label">Alighting:</span>  <span class="value">{{ticket.deboarding}}</span>
+  <span class="label">Time:</span>       <span class="value">{{ticket.generatedTime}}</span>
+  <span class="label">Passenger:</span>  <span class="value">{{ticket.passengerType}}</span>
+  <button (click)="onDeleteTicket(ticket.seatNo)">Delete</button>
+</div>
+
+}
+<hr>

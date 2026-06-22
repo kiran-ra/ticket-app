@@ -1,0 +1,98 @@
+<h2>Ticket Booking</h2>
+@if (successToast) {
+  <div class="toast-notification">
+    ✔ Booking Saved Successfully!
+  </div>
+}
+
+@if (failToast) {
+  <div style="  background-color: #f12308;" class="toast-notification">
+    Check Details!
+  </div>
+}
+<form #bookingForm="ngForm" (ngSubmit)="submit(bookingForm)">
+
+@if (onboarding && deboarding && onboarding === deboarding) {
+    <div style="color: #d71409; font-weight: bold; margin-bottom: 15px;">
+      ✕ Onboarding and Deboarding stations cannot be the same.
+    </div>
+}
+<div>
+    <label>Onboarding</label>
+    <select name="onboarding" [(ngModel)]="onboarding" required #onboardRef="ngModel">
+        <option value="">Select</option>
+        @for(station of stations; track $index){
+            <option [value]="station">
+                {{$index+1}} {{station}}
+            </option>
+        }
+    </select>
+    @if (onboardRef.invalid && (onboardRef.touched || bookingForm.submitted)) {
+      <small style="color: #d71409; display: block;">Onboarding station is required.</small>
+    }
+</div>
+<br>
+<div>
+    <label>Deboarding</label>
+    <select name="deboarding" [(ngModel)]="deboarding" required #deboardRef="ngModel">
+        <option value = "">Select</option>
+        @for(station of stations; track $index){
+            <option [value] = "station">{{$index+1}} {{station}}</option>
+        }
+    </select>
+    @if (deboardRef.invalid && (deboardRef.touched || bookingForm.submitted)) {
+      <small style="color: #d71409; display: block;">Deboarding station is required.</small>
+    }
+</div>
+<br>
+<div>
+    <label>Passenger Type</label>
+    <select name="passengerType" [(ngModel)]="passengerType" required #passTypeRef="ngModel">
+        <option value="">Select</option>
+        @for(type of passengerTypes; track type){
+            <option [value] = "type">{{type}}</option>
+        }
+    </select>
+    @if (passTypeRef.invalid && (passTypeRef.touched || bookingForm.submitted)) {
+      <small style="color: #d71409; display: block;">Passenger type is required.</small>
+    }
+</div>
+<br>
+<div>
+    <button type="button" id="stand"  (click)="decreaseStandCount()">-</button>
+    <span style="font-size: larger;">Stand {{standCount}}</span>
+    <button type="button" id="stand" (click)="increaseStandCount()">+</button>
+</div>
+<div>
+    <label>Ticket Number</label>
+    <input type="number" name="ticketNumber" [(ngModel)]="ticketNumber" required min="1" #ticketRef="ngModel"/>
+    @if (ticketRef.invalid && (ticketRef.touched || bookingForm.submitted)) {
+      <small style="color: #d71409; display: block;">Enter a valid ticket number (minimum 1).</small>
+    }
+</div>
+<br>
+<hr>
+<div class="seat-container">
+    @for(seat of seatNumbers; track seat){
+    <label>
+      <input 
+        type="checkbox" 
+        [checked]="isSeatSelected(seat)" 
+        (change)="toggleSeat(seat)"
+        (click) = "selectSeat(seat)"
+        [disabled]="isSeatSelected(seat)"
+        />
+      {{ seat }}
+    </label>
+    }
+</div>
+<button type="submit" style="background-color: #0d8d3e; color: white; font-size: 16px; margin-right: 5px;">Save</button>
+<button type="button" style="background-color: #d71409;
+color: white;
+font-size: 16px" (click)="clear(bookingForm)">Clear</button>
+<button type="button" style="background-color: #4e05d6;
+color: white;
+font-size: 16px" (click)="goToReport()">Report</button>
+</form>
+<br>
+
